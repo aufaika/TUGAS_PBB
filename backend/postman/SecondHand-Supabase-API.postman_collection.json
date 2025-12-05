@@ -1,0 +1,239 @@
+{
+  "info": {
+    "name": "SecondHand Supabase API",
+    "_postman_id": "8e9c9c25-1c2b-4b1c-9a47-3c0f7f8d7c10",
+    "description": "Postman collection for SecondHand PWA backend (Supabase).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /api/auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"demo@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"08123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","auth","register"]
+            }
+          }
+        },
+        {
+          "name": "POST /api/auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","auth","login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "GET /api/categories",
+          "request": {"method":"GET","header":[],"url":{"raw":"{{baseUrl}}/api/categories","host":["{{baseUrl}}"],"path":["api","categories"]}}
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET /api/products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?search=&sort=newest&category_id=&min_price=&max_price=&condition=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","products"],
+              "query": [
+                {"key":"search","value":""},
+                {"key":"sort","value":"newest"},
+                {"key":"category_id","value":""},
+                {"key":"min_price","value":""},
+                {"key":"max_price","value":""},
+                {"key":"condition","value":""}
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/products/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","products","{{productId}}"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/products/user/:userId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/user/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","products","user","{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "POST /api/products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Keyboard Mekanik\",\n  \"category_id\": 1,\n  \"price\": 250000,\n  \"condition\": \"good\",\n  \"description\": \"Masih normal\",\n  \"images\": [\"uploads/sample.png\"],\n  \"location\": \"Bandung\",\n  \"stock\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","products"]
+            }
+          }
+        },
+        {
+          "name": "PUT /api/products/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key":"Content-Type","value":"application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 275000,\n  \"stock\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","products","{{productId}}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/products/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","products","{{productId}}"]
+            }
+          }
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [{"key":"token","value":"{{token}}","type":"string"}]
+      }
+    },
+    {
+      "name": "Orders",
+      "auth": {"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},
+      "item": [
+        {"name":"GET /api/orders","request":{"method":"GET","header":[],"url":{"raw":"{{baseUrl}}/api/orders","host":["{{baseUrl}}"],"path":["api","orders"]}}},
+        {"name":"GET /api/orders/:id","request":{"method":"GET","header":[],"url":{"raw":"{{baseUrl}}/api/orders/{{orderId}}","host":["{{baseUrl}}"],"path":["api","orders","{{orderId}}"]}}},
+        {"name":"POST /api/orders","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"product_id\": {{productId}},\n  \"seller_id\": {{sellerId}},\n  \"quantity\": 1,\n  \"payment_method\": \"transfer\",\n  \"shipping_address\": \"Bandung\",\n  \"notes\": \"Dikemas rapi ya\"\n}"},"url":{"raw":"{{baseUrl}}/api/orders","host":["{{baseUrl}}"],"path":["api","orders"]}}},
+        {"name":"PUT /api/orders/:id/status → shipped","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"status\": \"shipped\"\n}"},"url":{"raw":"{{baseUrl}}/api/orders/{{orderId}}/status","host":["{{baseUrl}}"],"path":["api","orders","{{orderId}}","status"]}}},
+        {"name":"PUT /api/orders/:id/status → delivered","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"status\": \"delivered\"\n}"},"url":{"raw":"{{baseUrl}}/api/orders/{{orderId}}/status","host":["{{baseUrl}}"],"path":["api","orders","{{orderId}}","status"]}}},
+        {"name":"POST /api/orders/:id/review","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"rating\": 5,\n  \"comment\": \"Mantap\"\n}"},"url":{"raw":"{{baseUrl}}/api/orders/{{orderId}}/review","host":["{{baseUrl}}"],"path":["api","orders","{{orderId}}","review"]}}}
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {"name":"GET /api/users/:id","request":{"method":"GET","header":[],"url":{"raw":"{{baseUrl}}/api/users/{{userId}}","host":["{{baseUrl}}"],"path":["api","users","{{userId}}"]}}},
+        {"name":"GET /api/users/profile/me","request":{"method":"GET","header":[],"url":{"raw":"{{baseUrl}}/api/users/profile/me","host":["{{baseUrl}}"],"path":["api","users","profile","me"]}},"auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]}},
+        {"name":"PUT /api/users/:id","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Demo Update\",\n  \"phone\": \"081234\"\n}"},"url":{"raw":"{{baseUrl}}/api/users/{{userId}}","host":["{{baseUrl}}"],"path":["api","users","{{userId}}"]}},"auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]}},
+        {"name":"PUT /api/users/:id/become-seller","request":{"method":"PUT","header":[],"url":{"raw":"{{baseUrl}}/api/users/{{userId}}/become-seller","host":["{{baseUrl}}"],"path":["api","users","{{userId}}","become-seller"]}},"auth":{"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]}}
+      ]
+    },
+    {
+      "name": "Cart",
+      "auth": {"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},
+      "item": [
+        {"name":"GET /api/cart","request":{"method":"GET","header":[],"url":{"raw":"{{baseUrl}}/api/cart","host":["{{baseUrl}}"],"path":["api","cart"]}}},
+        {"name":"POST /api/cart","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"product_id\": {{productId}},\n  \"quantity\": 1\n}"},"url":{"raw":"{{baseUrl}}/api/cart","host":["{{baseUrl}}"],"path":["api","cart"]}}},
+        {"name":"PUT /api/cart/:id","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"quantity\": 2\n}"},"url":{"raw":"{{baseUrl}}/api/cart/{{cartItemId}}","host":["{{baseUrl}}"],"path":["api","cart","{{cartItemId}}"]}}},
+        {"name":"DELETE /api/cart/:id","request":{"method":"DELETE","header":[],"url":{"raw":"{{baseUrl}}/api/cart/{{cartItemId}}","host":["{{baseUrl}}"],"path":["api","cart","{{cartItemId}}"]}}}
+      ]
+    },
+    {
+      "name": "Upload",
+      "auth": {"type":"bearer","bearer":[{"key":"token","value":"{{token}}","type":"string"}]},
+      "item": [
+        {
+          "name": "POST /api/upload",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"files\": [\n    { \"name\": \"image1.png\", \"base64\": \"iVBORw0KGgoAAAANSUhEUg...\" }\n  ]\n}"
+            },
+            "url": {"raw":"{{baseUrl}}/api/upload","host":["{{baseUrl}}"],"path":["api","upload"]}
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {"key":"baseUrl","value":"https://backendpwa.tengahkota.my.id"},
+    {"key":"token","value":""},
+    {"key":"productId","value":"1"},
+    {"key":"orderId","value":"1"},
+    {"key":"userId","value":"1"},
+    {"key":"sellerId","value":"1"},
+    {"key":"cartItemId","value":"1"}
+  ]
+}
